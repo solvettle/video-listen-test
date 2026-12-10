@@ -7,6 +7,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 RUN mkdir -p /models && python -c "from faster_whisper import WhisperModel; WhisperModel('small', device='cpu', compute_type='int8', download_root='/models')" \
     && chmod -R a+rX /models
+RUN playwright install --with-deps chrome
 COPY app.py start.sh ./
 RUN chmod +x start.sh && chown -R pwuser /app
 USER pwuser
