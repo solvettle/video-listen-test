@@ -3,6 +3,7 @@
 One request at a time. Nothing is kept after the response.
 """
 import asyncio
+import base64
 import html
 import json
 import os
@@ -211,6 +212,10 @@ async def run(url: str = Query(...), seconds: int = Query(0)):
                 ev["player_ended"] = ended
                 ev["player_messages_seen"] = len(msgs)
                 ev["player_message_sample"] = [str(m.get("d"))[:160] for m in msgs[-5:]]
+                try:
+                    ev["screenshot_png_b64"] = base64.b64encode(await page.screenshot()).decode()
+                except Exception:
+                    pass
                 await b.close()
         except Exception as e:
             ev["browser_error"] = f"{type(e).__name__}: {str(e)[:300]}"
