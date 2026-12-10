@@ -169,7 +169,7 @@ async def run(url: str = Query(...), seconds: int = Query(0)):
         try:
             async with async_playwright() as pw:
                 b = await pw.chromium.launch(
-                    headless=False,
+                    headless=False, channel="chrome",
                     args=["--autoplay-policy=no-user-gesture-required", "--no-sandbox", "--disable-dev-shm-usage"])
                 ctx = await b.new_context(viewport={"width": 420, "height": 740})
                 page = await ctx.new_page()
